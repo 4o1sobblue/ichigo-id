@@ -14,6 +14,7 @@ const shapes = [
   [7, 10, 11, 12, 12, 12, 12, 11, 10, 9, 8, 6, 4, 2],
   [4, 7, 8, 9, 9, 9, 9, 9, 9, 9, 8, 8, 7, 6, 5, 3],
 ]
+const backgrounds = ['fff1d9', 'fce1e4', 'e0f1ea', 'ebe5fc', 'ffffff']
 const greens = [
   ['214c42', '388453', '84c956'],
   ['314e32', '609637', 'b4db52'],
@@ -166,4 +167,4 @@ function partHits(b) {
   ])
 }
 
-if (typeof module !== 'undefined') module.exports = { bitsOf, uuid, traits, model, decode }
+if (typeof module !== 'undefined') module.exports = { bitsOf, uuid, traits, model, decode, backgrounds }

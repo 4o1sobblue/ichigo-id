@@ -36,7 +36,7 @@ $('launch').onclick = () => {
   $('uid').focus({ preventScroll: true })
 }
 let current
-const backgrounds = ['fff1d9', 'fce1e4', 'e0f1ea', 'ebe5fc', 'ffffff']
+const sharedId = location.pathname.match(/^\/i\/([\da-f-]{36})$/i)?.[1].toLowerCase()
 let custom = null
 function setBackground(color) {
   custom = color
@@ -96,11 +96,13 @@ function draw(id) {
   canvas.setAttribute('aria-label', id ? 'UUIDをドット絵で表したいちご' : 'まだUUIDが決まっていないいちご')
   if (!id) return
   document.querySelector('details').hidden = false
-  $('save').disabled = false
+  $('save').disabled = $('share').disabled = false
   inspect(id, bits, cells)
 }
 function show(id, message = '') {
   draw(id)
+  // 共有URLで開いたあと別のいちごにしたら、URLも元に戻す
+  if (sharedId && id !== sharedId) history.replaceState(null, '', '/')
   current = field.value = id
   say(message)
 }
@@ -119,6 +121,14 @@ $('save').onclick = () => {
   a.href = canvas.toDataURL()
   a.download = current + '.png'
   a.click()
+}
+// 共有URLのカードには、このいちごの絵が出る（worker.mjs）
+$('share').onclick = () => {
+  if (field.value !== current) return say('先に「いちごにする」を押してください。')
+  const link = 'https://ichigo-id.4o1sobblue.dev/i/' + current + (custom ? '?bg=' + custom : '')
+  const text = `UUID ${current} をいちごにしました！🍓\n#ICHIGO_ID\n${link}`
+  if (!open('https://x.com/intent/tweet?text=' + encodeURIComponent(text), '_blank'))
+    say('Xを開けませんでした。ポップアップを許可してください。')
 }
 $('read').onclick = () => $('file').click()
 $('file').onchange = async (e) => {
@@ -149,4 +159,7 @@ $('file').onchange = async (e) => {
   }
 }
 initAnalysis()
-draw()
+if (sharedId) {
+  custom = new URLSearchParams(location.search).get('bg')?.match(/^[\da-f]{6}$/)?.[0] ?? null
+  show(sharedId)
+} else draw()

@@ -4,6 +4,17 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
   <title>ICHIGO ID</title>
+  <meta name="description" content="UUIDをいちごのドット絵画像に変換できるサイトです。画像から元のUUIDに復元することもできます。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ICHIGO ID" />
+  <meta property="og:title" content="ICHIGO ID" />
+  <meta property="og:description" content="UUIDをいちごのドット絵画像に変換できるサイトです。画像から元のUUIDに復元することもできます。" />
+  <meta property="og:url" content="https://ichigo-id.4o1sobblue.dev/" />
+  <meta property="og:image" content="https://ichigo-id.4o1sobblue.dev/ogp.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="いちご畑の前に、色と形の違う4つのいちごのドット絵が並んでいる" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="style.css" />
   <canvas id="sky" aria-hidden="true"></canvas>
   <main>
@@ -42,7 +53,7 @@
           <div id="backdrop">
             <label for="bg">背景色</label><input type="color" id="bg" aria-label="好きな背景色を選択" />
           </div>
-          <div><button id="save" disabled>PNGで保存</button></div>
+          <div><button id="save" disabled>PNGで保存</button><button id="share" disabled>Xで共有</button></div>
           <input hidden type="file" accept="image/png" id="file" /><output id="msg"></output>
         </aside>
       </article>

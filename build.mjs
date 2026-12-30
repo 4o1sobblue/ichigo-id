@@ -8,6 +8,7 @@ for (const file of [
   'js/analysis.js',
   'js/app.js',
   'favicon.png',
+  'ogp.png',
   'DotGothic16-Regular.ttf',
   'OFL.txt',
 ]) {
