@@ -2,6 +2,8 @@
 
 [ICHIGO ID を開く](https://ichigo-id.4o1sobblue.dev/)
 
+[![UUIDから作った赤いいちごが表示されている、ICHIGO IDの画面](screenshot.png)](https://ichigo-id.4o1sobblue.dev/)
+
 UUIDをいちごのドット絵画像に変換できるサイトです。
 保存したPNG画像を読み込むと、元のUUIDに復元することができます。
 変換や復元の処理はブラウザ内で完結します。
