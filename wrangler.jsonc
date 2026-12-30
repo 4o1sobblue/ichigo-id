@@ -1,0 +1,9 @@
+{
+  "name": "ichigo-id",
+  "compatibility_date": "2026-10-23",
+  "build": { "command": "node build.mjs" },
+  "assets": { "directory": "./dist" },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "ichigo-id.4o1sobblue.dev", "custom_domain": true }]
+}

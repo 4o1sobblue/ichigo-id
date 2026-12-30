@@ -1,0 +1,462 @@
+@font-face {
+  font-family: Dot;
+  src: url('./DotGothic16-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+
+/* DotGothic16は16pxの倍数でだけドットが揃うので、文字は16px・太字なしで統一 */
+* {
+  box-sizing: border-box;
+  font-weight: normal;
+}
+
+body {
+  margin: 0;
+  --ink: #432e51;
+  color: var(--ink);
+  background: #d6efff;
+  font:
+    16px/1.5 Dot,
+    monospace;
+}
+
+canvas {
+  image-rendering: pixelated;
+  display: block;
+}
+
+button,
+input,
+code {
+  font: inherit;
+  color: inherit;
+}
+
+#sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+main {
+  width: min(860px, 95%);
+  margin: auto;
+  padding: clamp(24px, 7vh, 86px) 0 130px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+#logo {
+  width: 452px;
+  margin: auto;
+}
+
+header p {
+  margin: 10px 0;
+}
+
+section,
+details {
+  border: 3px solid;
+  background: #fff9e1;
+  box-shadow:
+    0 5px #cc8482,
+    0 8px var(--ink);
+}
+
+h1 {
+  margin: 0;
+  border-bottom: 3px solid;
+  background: #ffacba;
+  padding: 7px 14px;
+  font-size: 16px;
+}
+
+article {
+  display: grid;
+  grid-template-columns: 294px 1fr;
+  gap: 26px;
+  padding: 24px;
+}
+
+#art {
+  width: 294px;
+  border: 3px solid;
+}
+
+aside {
+  min-width: 0;
+  align-self: center;
+}
+
+div {
+  display: flex;
+  gap: 10px;
+}
+
+input,
+button {
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  cursor: pointer;
+  background: white;
+}
+
+button {
+  flex: 1;
+  padding: 9px 3px;
+  background: #fffdf5;
+  box-shadow: 0 3px var(--ink);
+}
+
+button:hover {
+  background: #ffefbd;
+}
+
+button:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+#fresh {
+  background: #ff9bad;
+}
+
+#fresh:hover {
+  background: #ffb0bd;
+}
+
+:focus-visible {
+  outline: 2px solid #ce3974;
+  outline-offset: 2px;
+}
+
+label {
+  white-space: nowrap;
+}
+
+#uid::placeholder {
+  color: #7a6882;
+  opacity: 1;
+}
+
+#uid {
+  cursor: text;
+  display: block;
+  width: 100%;
+  padding: 9px 2px;
+  text-align: center;
+  margin: 6px 0 12px;
+}
+
+#backdrop {
+  align-items: center;
+  gap: 9px;
+  margin: 22px 0 19px;
+}
+
+#backdrop button,
+#bg {
+  width: 29px;
+  height: 29px;
+  padding: 0;
+  flex: none;
+  box-shadow: none;
+}
+
+#backdrop [aria-pressed='true'] {
+  outline: 2px solid #ce3974;
+  outline-offset: 2px;
+}
+
+#bg {
+  background: linear-gradient(135deg, #fb748c, #ffed80, #91ffdc, #9189ff);
+  appearance: none;
+}
+
+#bg::-webkit-color-swatch {
+  border: 1px solid;
+}
+
+output {
+  display: block;
+  min-height: 24px;
+  margin-top: 14px;
+  color: #42598b;
+}
+
+details {
+  margin: 22px auto 0;
+  padding: 13px 20px;
+}
+
+summary {
+  cursor: pointer;
+}
+
+summary::marker {
+  color: #bf3979;
+}
+
+details p {
+  margin: 10px 0 18px;
+}
+
+footer {
+  margin-top: 18px;
+  border-top: 2px solid #e5d3bd;
+  padding-top: 12px;
+}
+
+mark {
+  background: #ffcf56;
+  color: #52133f;
+}
+
+#hex {
+  display: block;
+  margin: 16px 0 0;
+  overflow-wrap: anywhere;
+}
+
+#analysis {
+  display: grid;
+  grid-template-columns: 224px 1fr;
+  gap: 24px;
+}
+
+#focus {
+  text-align: center;
+}
+
+#mini {
+  width: 224px;
+  outline: 2px solid var(--ink);
+}
+
+#pager {
+  margin-top: 10px;
+  align-items: center;
+}
+
+/* 出入りで絵や項目がずれないよう、隠すときも場所は空けておく */
+#pager[hidden] {
+  display: flex;
+  visibility: hidden;
+}
+
+#pager button {
+  padding: 2px;
+}
+
+#number {
+  min-width: 64px;
+}
+
+#slice {
+  display: block;
+  margin: 10px 0 3px;
+}
+
+#parts {
+  display: grid;
+  gap: 4px;
+  align-self: center;
+}
+
+.part {
+  display: grid;
+  grid-template-columns: 1fr 54px 125px;
+  gap: 5px;
+  align-items: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 3px 8px;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  border-bottom: 2px solid #f0e2c8;
+  text-align: left;
+}
+
+.part.chosen {
+  background: #ffdfeb;
+}
+
+.part.chosen code {
+  color: #96375e;
+}
+
+.part:active {
+  transform: none;
+}
+
+#format {
+  color: #98213a;
+}
+
+@media (max-width: 860px) {
+  main {
+    max-width: 428px;
+    padding-top: 22px;
+  }
+
+  #logo {
+    width: 339px;
+  }
+
+  article {
+    display: block;
+    padding: 14px 10px;
+  }
+
+  #art {
+    width: 230px;
+    margin: 0 auto 14px;
+  }
+
+  #backdrop {
+    gap: 6px;
+    margin: 17px 0;
+  }
+
+  #backdrop button,
+  #bg {
+    width: 26px;
+    height: 26px;
+  }
+
+  details {
+    padding: 12px 14px;
+  }
+
+  #analysis {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  #focus {
+    margin: auto;
+  }
+
+  .part {
+    grid-template-columns: 1fr 40px 96px;
+    padding: 3px 4px;
+  }
+}
+
+@media (max-width: 364px) {
+  #logo {
+    width: 226px;
+  }
+}
+
+#entry {
+  margin: 6px 0 12px;
+}
+
+#entry #uid {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+#entry button {
+  flex: none;
+  padding: 9px 5px;
+}
+
+button:disabled {
+  color: #7a6882;
+  background: #eee5d8;
+  box-shadow: none;
+  cursor: default;
+}
+
+button:disabled:active {
+  transform: none;
+}
+
+@media (max-width: 860px) {
+  #entry {
+    flex-direction: column;
+  }
+}
+
+#focus {
+  align-self: start;
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 8px 7px 14px;
+}
+.window-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#controls {
+  display: flex;
+  gap: 6px;
+}
+#controls button {
+  flex: none;
+  width: 28px;
+  height: 26px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px var(--ink);
+}
+#controls svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  shape-rendering: crispEdges;
+}
+#closeWindow {
+  background: #ff758c;
+}
+#closeWindow:hover {
+  background: #ff93a8;
+}
+#launch {
+  display: block;
+  margin: auto;
+  padding: 10px 20px;
+}
+#launch[hidden],
+main.closed section,
+main.closed details,
+main.folded article,
+main.folded details {
+  display: none;
+}
+main.folded h1 {
+  border-bottom: 0;
+}
+main.expanded {
+  width: 98%;
+  max-width: 1180px;
+  padding-top: 10px;
+}
+main.expanded header {
+  display: none;
+}
+main.expanded #art {
+  width: 100%;
+  max-width: 480px;
+}
+@media (min-width: 861px) {
+  main.expanded article {
+    grid-template-columns: 40% 1fr;
+  }
+}
